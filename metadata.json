@@ -1,0 +1,6 @@
+{
+  "name": "Product Catalogue REST API",
+  "description": "Java 21 Spring Boot 3.4 E-Commerce Product Catalogue REST API supporting 10,000 records, strict validation, explicit CORS, nanosecond timing, least-privilege Docker/CI, and an interactive workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+spring:
+  application:
+    name: product-catalogue-api
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+catalogue:
+  cors:
+    allowed-origins: ${CATALOGUE_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+    allowed-methods: ${CATALOGUE_CORS_ALLOWED_METHODS:GET,POST,OPTIONS}
+    allowed-headers: ${CATALOGUE_CORS_ALLOWED_HEADERS:Content-Type,Accept,X-Requested-With,X-Request-Id}
+    exposed-headers: ${CATALOGUE_CORS_EXPOSED_HEADERS:X-Execution-Time-Ns,X-Execution-Time-Ms,Location}
+    allow-credentials: ${CATALOGUE_CORS_ALLOW_CREDENTIALS:false}
+    max-age-seconds: ${CATALOGUE_CORS_MAX_AGE_SECONDS:3600}
+  seed:
+    enabled: ${CATALOGUE_SEED_ENABLED:true}
+    count: ${CATALOGUE_SEED_COUNT:10000}
+  pagination:
+    default-size: ${CATALOGUE_DEFAULT_PAGE_SIZE:20}
+    max-size: ${CATALOGUE_MAX_PAGE_SIZE:100}
+    max-page-index: ${CATALOGUE_MAX_PAGE_INDEX:10000}
+  security:
+    fail-on-secret-patterns: ${CATALOGUE_SECURITY_FAIL_ON_SECRET_PATTERNS:true}
